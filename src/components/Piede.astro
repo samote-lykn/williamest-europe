@@ -1,0 +1,13 @@
+---
+import { SITO } from "../lib/dati.js"; import { T, prefisso } from "../lib/testi.js";
+const { l, nav } = Astro.props, t = T[l], b = import.meta.env.BASE_URL, home = b + prefisso(l);
+---
+<footer class="piede"><div class="w">
+<div class="piede-su">
+<a class="piede-chi" href={home}><img src={b + "logo.png"} alt="" width="104" height="104" loading="lazy"><span><b translate="no">{SITO.nome}</b>{t.motto}</span></a>
+<nav class="piede-menu" aria-labelledby="p-menu"><h2 id="p-menu">{t.menu}</h2><ul>{nav.map(([h, n]) => <li><a href={home + h}>{n}</a></li>)}</ul></nav>
+<section aria-labelledby="p-loro"><h2 id="p-loro">{t.loro}</h2><ul class="piede-ig">{SITO.ufficiali.map(([chi, rete, h]) => <li><a href={h} rel="noopener" aria-label={`${chi}, ${rete}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.500h8.200q4.300.2 4.400 4.500v8q-.2 4.300-4.500 4.500H8q-4.300-.2-4.500-4.500V8q.2-4.300 4.500-4.500ZM12 8.200a3.800 3.800 0 1 0 .1 0ZM17 7h.01" /></svg><span translate="no">{chi}</span></a></li>)}</ul></section>
+{SITO.social.length > 0 && <section aria-labelledby="p-noi"><h2 id="p-noi">{t.segui}</h2><ul class="piede-ig">{SITO.social.map(([n, h]) => <li><a href={h} rel="noopener">{n}</a></li>)}</ul></section>}
+</div>
+<div class="piede-giu"><p>© {new Date().getFullYear()} <span translate="no">{SITO.account}</span>. {t.disc} {t.credits}</p><a href={home + "privacy/"}>{t.privacy}</a></div>
+</div></footer>

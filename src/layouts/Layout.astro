@@ -1,6 +1,7 @@
 ---
 import "@fontsource/mitr/300.css"; import "@fontsource/mitr/400.css"; import "@fontsource/mitr/500.css"; import "@fontsource/mitr/600.css";
 import "../styles/mare.css"; import "../styles/barre.css";
+import Piede from "../components/Piede.astro";
 import { SITO } from "../lib/dati.js";
 import { T, prefisso } from "../lib/testi.js";
 import { flag } from "../lib/bandiere.js";
@@ -47,12 +48,7 @@ const pieno = titolo ? `${titolo} | ${SITO.nome}` : `${SITO.nome}: ${l === "it" 
 <div>{["it", "en"].map((x) => <a href={b + prefisso(x) + (unica ? "" : pagina)} hreflang={x} lang={x} aria-current={x === l ? "true" : undefined}><Fragment set:html={flag(x)} />{LINGUA[x]}</a>)}</div></details></div></header>
 <nav class="dock" aria-label={t.menu}>{nav.slice(1).map(([h, n]) => <a href={b + prefisso(l) + h} aria-current={h === pagina && !unica ? "page" : undefined}><span class="d-ic"><Fragment set:html={ico(ICONE[h])} /></span>{n}</a>)}</nav>
 <main id="main" tabindex="-1"><slot /></main>
-<footer class="piede"><div class="w"><p class="motto">{t.motto}</p>
-<div class="colonne"><nav aria-labelledby="p-menu"><h2 id="p-menu">{t.menu}</h2><ul>{nav.map(([h, n]) => <li><a href={b + prefisso(l) + h}>{n}</a></li>)}</ul></nav>
-<section aria-labelledby="p-loro"><h2 id="p-loro">{t.loro}</h2><ul>{SITO.ufficiali.map(([chi, rete, h]) => <li><a href={h} rel="noopener"><span translate="no">{chi}</span>, {rete}</a></li>)}</ul></section>
-<section aria-labelledby="p-noi"><h2 id="p-noi">{t.fanpage}</h2><ul><li translate="no">{SITO.account}</li>{SITO.social.map(([n, h]) => <li><a href={h} rel="noopener">{n}</a></li>)}<li><a href={b + prefisso(l) + "privacy/"}>{t.privacy}</a></li></ul></section>
-<section aria-labelledby="p-cred"><h2 id="p-cred">Credits</h2><p>{t.credits}</p></section></div>
-<div class="fine"><p>© {new Date().getFullYear()} <span translate="no">{SITO.nome}</span></p><p>{t.disc}</p></div></div></footer>
+<Piede l={l} nav={nav} />
 <nav class="su-in-cima off" aria-label={t.cima}><button type="button" aria-label={t.cima} title={t.cima}>↑</button></nav>
 <script>
   import "../scripts/in-cima.js";
