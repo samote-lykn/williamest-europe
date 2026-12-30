@@ -1,0 +1,5 @@
+---
+import Layout from "../layouts/Layout.astro"; import { FIREBASE } from "../lib/esempi.js"; import { T } from "../lib/testi.js";
+const { l } = Astro.props, t = T[l];
+---
+<Layout l={l} pagina="privacy/" titolo={t.privT}><div class="pag"><div class="w"><h1>{t.privT}</h1>{(FIREBASE ? t.priv : t.privNo).map((p) => <p class="intro">{p}</p>)}</div></div></Layout>

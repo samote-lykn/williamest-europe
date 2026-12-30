@@ -1,0 +1,4 @@
+---
+import Layout from "../layouts/Layout.astro"; import wesley from "../assets/wesley-corpo.webp"; import { T } from "../lib/testi.js";
+---
+<Layout l="en" unica titolo="404"><div class="pag"><div class="w vuoto"><div><h1>{T.en.t404}</h1><p>{T.en.s404}</p><p lang="it">{T.it.s404}</p><p><a class="bt rosso" href={import.meta.env.BASE_URL}>{T.en.torna}</a></p></div><img class="taglio" src={wesley.src} alt="" width="880" height="933"></div></div></Layout>

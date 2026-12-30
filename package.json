@@ -1,0 +1,20 @@
+{
+  "name": "williamest-europe",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "TZ=Europe/Rome astro dev --port 4322",
+    "build": "TZ=Europe/Rome astro build",
+    "preview": "astro preview --port 4323",
+    "test": "node --test",
+    "regole": "node strumenti/regole.mjs"
+  },
+  "dependencies": {
+    "@fontsource/mitr": "5.3.1",
+    "astro": "7.4.14",
+    "three": "0.188.0"
+  },
+  "engines": {
+    "node": ">=22.12"
+  }
+}

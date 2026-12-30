@@ -1,0 +1,36 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { attivita, regali, raccolta, spese } from "../lib/esempi.js"; import { inLingua, dataLunga, dataBreve, dataCorta } from "../lib/immersione.js"; import { conti, euro } from "../lib/conti.js";
+import { T, prefisso } from "../lib/testi.js";
+const { l } = Astro.props, t = T[l], base = import.meta.env.BASE_URL + prefisso(l), c = conti(raccolta.entrate, spese), e = (n) => euro(n, l);
+const perData = (a, b) => (a.data || "9").localeCompare(b.data || "9");
+const lista = attivita.map((a) => inLingua(a, l)).sort(perData), doni = regali.map((a) => inLingua(a, l)), entrate = raccolta.entrate.map((a) => inLingua(a, l)).sort(perData), uscite = spese.map((a) => inLingua(a, l)).sort(perData);
+const avanzo = (l === "en" && raccolta.en?.avanzo) || raccolta.avanzo, prove = [...entrate, ...uscite].some((x) => x.prova); // le due tabelle hanno sempre le stesse colonne
+---
+<Layout l={l} pagina="fanproject/" titolo={t.fanTit}>
+<div class="pag"><div class="w"><h1>{t.fanTit}</h1><p class="intro">{t.fanIntro}</p>
+<nav class="indice" aria-label={t.indice}><ul>{Object.entries(t.sez).map(([k, n]) => <li><a class="bt" href={"#" + k}>{n}</a></li>)}</ul></nav></div></div>
+<section class="acqua mare fp" id="regali" style="--p:0%"><div class="w"><h2>{t.sez.regali}</h2>
+{doni.length ? <ul class="doni">{doni.map((r) => <li><p class="per">{t.perK} {t.dest[r.per]}</p><h3>{r.titolo}</h3><p>{r.testo}</p>{r.stato && <p class="stt">{t.stato[r.stato]}</p>}</li>)}</ul> : <p class="ancora">{t.regV}</p>}</div></section>
+<section class="acqua mare fp" id="attivita" style="--p:35%"><div class="w"><h2>{t.sez.attivita}</h2>
+{lista.length ? <ul class="att">{lista.map((a) => <li data-data={a.data}><p class="q">{a.data ? dataLunga(a.data, l) : t.daDef}{a.ora && <small>{a.ora}</small>}<small data-fatta hidden>{t.fatta}</small></p><div><h3>{a.titolo}</h3><p>{a.testo}</p>{a.luogo && <p>{a.luogo}</p>}{a.come && <p class="come"><b>{t.come}.</b> {a.come}</p>}{a.link && <a class="bt" href={a.link} rel="noopener">{t.info}</a>}</div></li>)}</ul> : <p class="ancora">{t.vuoto}</p>}</div></section>
+<section class="acqua mare fp" id="fondi" style="--p:68%"><div class="w"><h2>{t.sez.fondi}</h2>
+{entrate.length ? <div class="conti"><div><p class="somma"><b>{e(c.raccolti)}</b>{raccolta.obiettivo > 0 ? t.ob(e(raccolta.obiettivo)) : t.raccolti}</p>
+{raccolta.obiettivo > 0 && <span class="riga" aria-hidden="true"><i style={`width:${Math.min(100, (c.raccolti / raccolta.obiettivo) * 100)}%`}></i></span>}
+{raccolta.link && <a class="bt rosso" href={raccolta.link} rel="noopener">{t.dona}</a>}</div>
+<table><caption>{t.fonti}</caption><colgroup><col><col class="c-data">{prove && <col class="c-prova">}<col class="c-importo"></colgroup><thead><tr><th scope="col">{t.fonte}</th><th scope="col">{t.data}</th>{prove && <th scope="col">{t.prova}</th>}<th scope="col">{t.importo}</th></tr></thead>
+<tbody>{entrate.map((x) => <tr><th scope="row">{x.fonte}</th><td>{x.data && dataCorta(x.data, l)}</td>{prove && <td>{x.prova && <a href={x.prova} rel="noopener">{t.vedi}<span class="sr">: {x.fonte}</span></a>}</td>}<td>{e(x.importo)}</td></tr>)}</tbody>
+<tfoot><tr><th scope="row" colspan={prove ? 3 : 2}>{t.tot}</th><td>{e(c.raccolti)}</td></tr></tfoot></table></div>
+: <><p class="ancora">{t.fonV}</p>{raccolta.link && <a class="bt rosso" href={raccolta.link} rel="noopener">{t.dona}</a>}</>}</div></section>
+<section class="acqua mare fp" id="spese" style="--p:100%"><div class="w"><h2>{t.sez.spese}</h2>
+{uscite.length ? <div class="conti"><div><dl class="saldo"><div><dt>{t.raccolti}</dt><dd>{e(c.raccolti)}</dd></div><div><dt>{t.spesi}</dt><dd>{e(c.spesi)}</dd></div>{c.perTipo.length > 1 && c.perTipo.map((x) => <div class="di"><dt>{t.tipi[x.tipo]}</dt><dd>{e(x.totale)}</dd></div>)}<div class="fin"><dt>{c.resta < 0 ? t.manca : t.resta}</dt><dd>{e(Math.abs(c.resta))}</dd></div></dl>{avanzo && c.resta > 0 && <p>{avanzo}</p>}</div>
+<table><caption>{t.det}</caption><colgroup><col><col class="c-data">{prove && <col class="c-prova">}<col class="c-importo"></colgroup><thead><tr><th scope="col">{t.voce}</th><th scope="col">{t.data}</th>{prove && <th scope="col">{t.prova}</th>}<th scope="col">{t.importo}</th></tr></thead>
+<tbody>{uscite.map((x) => <tr><th scope="row">{x.voce}<small>{t.tipi[x.tipo]}</small></th><td>{x.data && dataCorta(x.data, l)}</td>{prove && <td>{x.prova && <a href={x.prova} rel="noopener">{t.vedi}<span class="sr">: {x.voce}</span></a>}</td>}<td>{e(x.importo)}</td></tr>)}</tbody>
+<tfoot><tr><th scope="row" colspan={prove ? 3 : 2}>{t.tot}</th><td>{e(c.spesi)}</td></tr></tfoot></table></div> : <p class="ancora">{t.speV}</p>}
+{raccolta.aggiornato && (entrate.length > 0 || uscite.length > 0) && <p class="agg">{t.agg(`${dataBreve(raccolta.aggiornato, l)} ${raccolta.aggiornato.slice(0, 4)}`)}</p>}</div></section>
+<div class="nota"><div class="w"><div><h2>{t.fanNota}</h2><p>{t.fanNotaT}</p></div><a class="bt" href={base + "roma/"}>{t.tuttoRoma}</a></div></div>
+</Layout>
+<script>
+import { oggi } from "../lib/immersione.js";
+document.querySelectorAll<HTMLElement>("[data-data]").forEach((li) => { if (li.dataset.data! < oggi()) li.querySelector<HTMLElement>("[data-fatta]")!.hidden = false; });
+</script>

@@ -1,0 +1,62 @@
+---
+import "@fontsource/mitr/300.css"; import "@fontsource/mitr/400.css"; import "@fontsource/mitr/500.css"; import "@fontsource/mitr/600.css";
+import "../styles/mare.css"; import "../styles/barre.css";
+import { SITO } from "../lib/dati.js";
+import { T, prefisso } from "../lib/testi.js";
+import { flag } from "../lib/bandiere.js";
+import { ico } from "../lib/icone.js";
+import { TV } from "../lib/testiVasca.js";
+import { MESSAGGI, SONO_ESEMPI } from "../lib/esempi.js";
+// pagina: percorso senza lingua ("" = home, "roma/")
+const { l, pagina = "", titolo, unica = false, jsonLd } = Astro.props;
+const t = T[l], b = import.meta.env.BASE_URL, LINGUA = { it: "Italiano", en: "English" };
+const url = (x) => new URL(b + prefisso(x) + pagina, SITO.url).href;
+const nav = [["", t.nav[0]], ["fanproject/", t.nav[1]], ["roma/", t.nav[2]], ...(MESSAGGI ? [["westies/", t.nav[3]]] : []), ["gioco/", TV[l].nav]];
+// Come LYKN Italia: su telefono la home si raggiunge dal nome, il resto sta nel menu in basso.
+const ICONE = { "fanproject/": "heart", "roma/": "roma", "westies/": "bottiglia", "gioco/": "game" };
+const pieno = titolo ? `${titolo} | ${SITO.nome}` : `${SITO.nome}: ${l === "it" ? "fan site dei WilliamEst" : "WilliamEst fan site"}`;
+---
+<!doctype html>
+<html lang={l}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{pieno}</title><meta name="description" content={t.desc}><meta name="theme-color" content="#f4d9c4"><meta name="darkreader-lock">
+{unica ? <meta name="robots" content="noindex"> : <><link rel="canonical" href={url(l)}><link rel="alternate" hreflang="en" href={url("en")}><link rel="alternate" hreflang="it" href={url("it")}><link rel="alternate" hreflang="x-default" href={url("en")}></>}
+{!unica && <script is:inline>
+      // Come LYKN Italia: alla prima visita italiano se il browser ha l'italiano, altrimenti inglese.
+      // La scelta fatta con il selettore vince sempre. I motori di ricerca non vengono spostati.
+      (function () {
+        try {
+          var cur = document.documentElement.lang, saved = localStorage.getItem("wmst-lang");
+          if (!saved && /bot|crawl|spider|slurp|lighthouse|headless|preview/i.test(navigator.userAgent)) return;
+          var langs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ""];
+          var want = saved || (langs.some(function (l) { return /^it\b/i.test(l); }) ? "it" : "en");
+          if (want === cur) return;
+          var alt = document.querySelector('link[rel="alternate"][hreflang="' + want + '"]');
+          if (alt) location.replace(alt.getAttribute("href").replace(/^https?:\/\/[^/]+/, "") + location.search + location.hash);
+        } catch (e) {}
+      })();
+    </script>}
+<link rel="icon" href={b + "icona-48.png"} type="image/png"><link rel="apple-touch-icon" href={b + "icona-192.png"}>
+<meta property="og:type" content="website"><meta property="og:site_name" content={SITO.nome}><meta property="og:title" content={pieno}><meta property="og:description" content={t.desc}><meta property="og:url" content={url(l)}><meta property="og:image" content={new URL(b + "anteprima.jpg", SITO.url).href}><meta name="twitter:card" content="summary_large_image">
+{jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
+</head><body>
+<a class="salta" href="#main">{t.vai}</a>
+{SONO_ESEMPI && pagina !== "gioco/" && <p class="anteprima">{t.esempio}</p>}
+<header class="testata"><div class="w"><a class="nome" href={b + prefisso(l)} translate="no"><img src={b + "icona-192.png"} alt="" width="44" height="44">{SITO.nome}<small>fan site</small></a>
+<nav aria-label={t.menu}><ul>{nav.map(([h, n]) => <li><a href={b + prefisso(l) + h} aria-current={h === pagina && !unica ? "page" : undefined}>{n}</a></li>)}</ul></nav>
+<details class="lingua"><summary aria-label={`${t.lingua}: ${LINGUA[l]}`}><Fragment set:html={flag(l)} />{l.toUpperCase()}<svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.200c2.100 1.800 4.100 3.700 6 5.800 1.900-2.100 3.900-4 6-5.900" /></svg></summary>
+<div>{["it", "en"].map((x) => <a href={b + prefisso(x) + (unica ? "" : pagina)} hreflang={x} lang={x} aria-current={x === l ? "true" : undefined}><Fragment set:html={flag(x)} />{LINGUA[x]}</a>)}</div></details></div></header>
+<nav class="dock" aria-label={t.menu}>{nav.slice(1).map(([h, n]) => <a href={b + prefisso(l) + h} aria-current={h === pagina && !unica ? "page" : undefined}><span class="d-ic"><Fragment set:html={ico(ICONE[h])} /></span>{n}</a>)}</nav>
+<main id="main" tabindex="-1"><slot /></main>
+<footer class="piede"><div class="w"><b translate="no">{SITO.nome}</b><p>{t.disc}</p>{SITO.social.map(([n, h]) => <a href={h} rel="noopener">{n}</a>)}<a href={b + prefisso(l) + "privacy/"}>{t.privacy}</a></div></footer>
+<nav class="su-in-cima off" aria-label={t.cima}><button type="button" aria-label={t.cima} title={t.cima}>↑</button></nav>
+<script>
+  import "../scripts/in-cima.js";
+  // La lingua scelta si ricorda nel browser.
+  document.querySelectorAll(".lingua a").forEach((a) => a.addEventListener("click", () => { try { localStorage.setItem("wmst-lang", a.lang); } catch { /* niente memoria */ } a.href = a.href.split(/[?#]/)[0] + location.search + location.hash; }));
+  // La tendina della lingua si chiude con Esc, con un clic fuori o uscendo con Tab.
+  const d = document.querySelector("details.lingua");
+  const fuori = (e) => { if (!d.contains(e.target)) d.open = false; };
+  document.addEventListener("pointerdown", fuori); document.addEventListener("focusin", fuori);
+  d.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary").focus(); } });
+</script>
+</body></html>
