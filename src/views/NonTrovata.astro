@@ -1,0 +1,9 @@
+---
+import Layout from "../layouts/Layout.astro"; import Pesce from "../components/Pesce.astro"; import wesley from "../assets/wesley-corpo.webp";
+import { T, prefisso } from "../lib/testi.js";
+const { l } = Astro.props, t = T[l], base = import.meta.env.BASE_URL + prefisso(l);
+---
+<Layout l={l} unica titolo={t.t404b}><slot />
+<div class="perso"><div class="cifre" aria-hidden="true"><span>4</span><img class="taglio" src={wesley.src} alt="" width="880" height="933"><span>4</span></div>
+<section class="acqua mare"><div class="w"><h1>{t.t404}</h1><p>{t.s404}</p><div class="azioni"><a class="bt" href={base}>{t.torna}</a><a class="bt" href={base + "gioco/"}>{t.gioca404}</a></div></div><Pesce c="#f5c85b" y="62%" r="9" />
+<svg class="fondale" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#f0d49c" d="M0 50Q130 10 280 40T560 36T820 30T1000 44V91H0Z"/></svg></section></div></Layout>

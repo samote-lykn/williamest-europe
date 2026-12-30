@@ -5,6 +5,8 @@ export const SITO = {
   account: "@williamest_europe",
   // Profili social della fanpage: [nome, indirizzo]. Quelli vuoti non compaiono.
   social: [],
+  // Profili ufficiali nel piede: [chi, rete, indirizzo].
+  ufficiali: [["William", "Instagram", "https://www.instagram.com/williamjkp/"], ["Est", "Instagram", "https://www.instagram.com/est_rvp/"]],
   // Indirizzo del sito. Con un dominio proprio: url "https://dominio" e base "/".
   url: "https://samote-lykn.github.io",
   base: "/williamest-europe/",

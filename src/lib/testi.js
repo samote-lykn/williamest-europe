@@ -28,10 +28,11 @@ const it = {
   nome: "Il tuo nome", facolt: "facoltativo", per: "Per chi è", msg: "Messaggio", invia: "Affida al mare", inviato: "Bottiglia partita! Comparirà qui dopo l'approvazione.", errore: "Il mare è mosso: riprova tra un minuto.", corto: "Scrivi almeno due caratteri.", link: "Togli i link dal messaggio.",
   legg: "Messaggi arrivati", nessuno: "Ancora nessuna bottiglia. La prima può essere la tua.", nocar: "Non riesco a caricare i messaggi. Riprova più tardi.", chiudi: "Chiudi", da: "Da", anon: "una Westie", perK: "Per", provaMsg: "Anteprima: messaggi di esempio, quello che invii non viene salvato.", altri: "Altre bottiglie",
   dest: { insieme: "William ed Est", william: "William", est: "Est" },
+  motto: "Ci vediamo sul fondo.", loro: "Segui William ed Est", fanpage: "La fanpage", credits: "Sito fatto dai fan per i fan. Nomi, immagini e marchi appartengono ai rispettivi proprietari.",
   disc: "Fan site non ufficiale. Non siamo affiliati a William, Est, GMMTV o JIB.", privacy: "Privacy", segui: "Seguici",
   privT: "Privacy", priv: ["Il sito non usa cookie, pubblicità o statistiche.", "La lingua scelta e i progressi del gioco di Wesley restano solo nel tuo browser: se cancelli i dati del sito, si riparte da capo.", "Se lasci un messaggio salviamo il testo, il destinatario, la data e il nome, se lo scrivi. Il messaggio è pubblico dopo la nostra approvazione. Non scrivere dati personali.", "I messaggi sono conservati su Google Firebase, che riceve anche dati tecnici come l'indirizzo IP.", "Per far togliere un messaggio scrivi alla fanpage @williamest_europe."],
   privNo: ["Il sito non usa cookie, pubblicità o statistiche e non raccoglie dati personali.", "La lingua scelta e i progressi del gioco di Wesley restano solo nel tuo browser: se cancelli i dati del sito, si riparte da capo.", "Chi ospita il sito può registrare dati tecnici come l'indirizzo IP per farlo funzionare."],
-  t404: "Qui il mare è troppo profondo", s404: "Questa pagina non c'è. Wesley ha controllato due volte.", torna: "Torna in superficie",
+  t404: "Qui il mare è troppo profondo", s404: "Questa pagina non c'è. Wesley ha controllato due volte.", torna: "Torna in superficie", gioca404: "Gioca con Wesley", t404b: "Pagina non trovata",
 };
 const en = {
   desc: "Unofficial European WilliamEst fan page: our Rome fan project, by fans for fans, before the event on 16 January 2027.",
@@ -61,10 +62,11 @@ const en = {
   nome: "Your name", facolt: "optional", per: "Who is it for", msg: "Message", invia: "Give it to the sea", inviato: "Your bottle is on its way! It will appear here once approved.", errore: "The sea is rough: try again in a minute.", corto: "Write at least two characters.", link: "Remove links from your message.",
   legg: "Messages washed ashore", nessuno: "No bottles yet. The first one could be yours.", nocar: "I can't load the messages. Try again later.", chiudi: "Close", da: "From", anon: "a Westie", perK: "For", provaMsg: "Preview: example messages, nothing you send is saved.", altri: "More bottles",
   dest: { insieme: "William and Est", william: "William", est: "Est" },
+  motto: "See you at the bottom.", loro: "Follow William and Est", fanpage: "The fanpage", credits: "Made by fans, for fans. Names, images and trademarks belong to their respective owners.",
   disc: "Unofficial fan site. We're not affiliated with William, Est, GMMTV or JIB.", privacy: "Privacy", segui: "Follow us",
   privT: "Privacy", priv: ["This site uses no cookies, ads or statistics.", "Your chosen language and your progress in Wesley's game stay in your browser only: if you clear the site's data, they start over.", "If you leave a message we store its text, who it's for, the date and your name if you write it. The message becomes public once we approve it. Please don't write personal data.", "Messages are kept on Google Firebase, which also receives technical data such as your IP address.", "To have a message removed, write to the @williamest_europe fan page."],
   privNo: ["This site uses no cookies, ads or statistics and collects no personal data.", "Your chosen language and your progress in Wesley's game stay in your browser only: if you clear the site's data, they start over.", "The hosting provider may log technical data such as your IP address to run the site."],
-  t404: "The sea is too deep here", s404: "This page doesn't exist. Wesley checked twice.", torna: "Back to the surface",
+  t404: "The sea is too deep here", s404: "This page doesn't exist. Wesley checked twice.", torna: "Back to the surface", gioca404: "Play with Wesley", t404b: "Page not found",
 };
 export const T = { it, en };
 export const prefisso = (l) => (l === "it" ? "it/" : "");

@@ -35,19 +35,24 @@ const pieno = titolo ? `${titolo} | ${SITO.nome}` : `${SITO.nome}: ${l === "it" 
         } catch (e) {}
       })();
     </script>}
-<link rel="icon" href={b + "icona-48.png"} type="image/png"><link rel="apple-touch-icon" href={b + "icona-192.png"}>
+<link rel="icon" href={b + "icona-48.png"} type="image/png"><link rel="apple-touch-icon" href={b + "icona-app.png"}>
 <meta property="og:type" content="website"><meta property="og:site_name" content={SITO.nome}><meta property="og:title" content={pieno}><meta property="og:description" content={t.desc}><meta property="og:url" content={url(l)}><meta property="og:image" content={new URL(b + "anteprima.jpg", SITO.url).href}><meta name="twitter:card" content="summary_large_image">
 {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
 </head><body>
 <a class="salta" href="#main">{t.vai}</a>
 {SONO_ESEMPI && pagina !== "gioco/" && <p class="anteprima">{t.esempio}</p>}
-<header class="testata"><div class="w"><a class="nome" href={b + prefisso(l)} translate="no"><img src={b + "icona-192.png"} alt="" width="44" height="44">{SITO.nome}<small>fan site</small></a>
+<header class="testata"><div class="w"><a class="nome" href={b + prefisso(l)} translate="no"><img src={b + "logo.png"} alt="" width="56" height="56">{SITO.nome}<small>fan site</small></a>
 <nav aria-label={t.menu}><ul>{nav.map(([h, n]) => <li><a href={b + prefisso(l) + h} aria-current={h === pagina && !unica ? "page" : undefined}>{n}</a></li>)}</ul></nav>
 <details class="lingua"><summary aria-label={`${t.lingua}: ${LINGUA[l]}`}><Fragment set:html={flag(l)} />{l.toUpperCase()}<svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.200c2.100 1.800 4.100 3.700 6 5.800 1.900-2.100 3.900-4 6-5.900" /></svg></summary>
 <div>{["it", "en"].map((x) => <a href={b + prefisso(x) + (unica ? "" : pagina)} hreflang={x} lang={x} aria-current={x === l ? "true" : undefined}><Fragment set:html={flag(x)} />{LINGUA[x]}</a>)}</div></details></div></header>
 <nav class="dock" aria-label={t.menu}>{nav.slice(1).map(([h, n]) => <a href={b + prefisso(l) + h} aria-current={h === pagina && !unica ? "page" : undefined}><span class="d-ic"><Fragment set:html={ico(ICONE[h])} /></span>{n}</a>)}</nav>
 <main id="main" tabindex="-1"><slot /></main>
-<footer class="piede"><div class="w"><b translate="no">{SITO.nome}</b><p>{t.disc}</p>{SITO.social.map(([n, h]) => <a href={h} rel="noopener">{n}</a>)}<a href={b + prefisso(l) + "privacy/"}>{t.privacy}</a></div></footer>
+<footer class="piede"><div class="w"><p class="motto">{t.motto}</p>
+<div class="colonne"><nav aria-labelledby="p-menu"><h2 id="p-menu">{t.menu}</h2><ul>{nav.map(([h, n]) => <li><a href={b + prefisso(l) + h}>{n}</a></li>)}</ul></nav>
+<section aria-labelledby="p-loro"><h2 id="p-loro">{t.loro}</h2><ul>{SITO.ufficiali.map(([chi, rete, h]) => <li><a href={h} rel="noopener"><span translate="no">{chi}</span>, {rete}</a></li>)}</ul></section>
+<section aria-labelledby="p-noi"><h2 id="p-noi">{t.fanpage}</h2><ul><li translate="no">{SITO.account}</li>{SITO.social.map(([n, h]) => <li><a href={h} rel="noopener">{n}</a></li>)}<li><a href={b + prefisso(l) + "privacy/"}>{t.privacy}</a></li></ul></section>
+<section aria-labelledby="p-cred"><h2 id="p-cred">Credits</h2><p>{t.credits}</p></section></div>
+<div class="fine"><p>© {new Date().getFullYear()} <span translate="no">{SITO.nome}</span></p><p>{t.disc}</p></div></div></footer>
 <nav class="su-in-cima off" aria-label={t.cima}><button type="button" aria-label={t.cima} title={t.cima}>↑</button></nav>
 <script>
   import "../scripts/in-cima.js";
