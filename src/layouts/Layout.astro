@@ -1,29 +1,29 @@
 ---
 import "@fontsource/mitr/300.css"; import "@fontsource/mitr/400.css"; import "@fontsource/mitr/500.css"; import "@fontsource/mitr/600.css";
-import "../styles/mare.css"; import "../styles/barre.css";
-import Piede from "../components/Piede.astro";
-import { SITO } from "../lib/dati.js";
-import { T, prefisso } from "../lib/testi.js";
-import { flag } from "../lib/bandiere.js";
-import { ico } from "../lib/icone.js";
-import { TV } from "../lib/testiVasca.js";
-import { MESSAGGI, SONO_ESEMPI } from "../lib/esempi.js";
-// pagina: percorso senza lingua ("" = home, "roma/")
-const { l, pagina = "", titolo, unica = false, jsonLd } = Astro.props;
-const t = T[l], b = import.meta.env.BASE_URL, LINGUA = { it: "Italiano", en: "English" };
-const url = (x) => new URL(b + prefisso(x) + pagina, SITO.url).href;
-const nav = [["", t.nav[0]], ["fanproject/", t.nav[1]], ["roma/", t.nav[2]], ...(MESSAGGI ? [["westies/", t.nav[3]]] : []), ["gioco/", TV[l].nav]];
-// Come LYKN Italia: su telefono la home si raggiunge dal nome, il resto sta nel menu in basso.
-const ICONE = { "fanproject/": "heart", "roma/": "roma", "westies/": "bottiglia", "gioco/": "game" };
-const pieno = titolo ? `${titolo} | ${SITO.nome}` : `${SITO.nome}: ${l === "it" ? "fan site dei WilliamEst" : "WilliamEst fan site"}`;
+import "../styles/site.css"; import "../styles/bars.css";
+import Footer from "../components/Footer.astro";
+import { SITE } from "../lib/data.js";
+import { T, prefix } from "../lib/texts.js";
+import { flag } from "../lib/flags.js";
+import { ico } from "../lib/icons.js";
+import { TV } from "../lib/gameTexts.js";
+import { MESSAGES, SHOWING_EXAMPLES } from "../lib/content.js";
+// page: path without the language ("" = home, "rome/")
+const { l, page = "", title, bare = false, jsonLd } = Astro.props;
+const t = T[l], b = import.meta.env.BASE_URL, LANGUAGE_NAMES = { it: "Italiano", en: "English" };
+const url = (x) => new URL(b + prefix(x) + page, SITE.url).href;
+const nav = [["", t.nav[0]], ["fanproject/", t.nav[1]], ["rome/", t.nav[2]], ...(MESSAGES ? [["westies/", t.nav[3]]] : []), ["game/", TV[l].nav]];
+// Like LYKN Italia: on phones the name leads home, the rest is in the bottom menu.
+const ICONS = { "fanproject/": "heart", "rome/": "rome", "westies/": "bottle", "game/": "game" };
+const fullTitle = title ? `${title} | ${SITE.name}` : `${SITE.name}: ${l === "it" ? "fan site dei WilliamEst" : "WilliamEst fan site"}`;
 ---
 <!doctype html>
 <html lang={l}><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>{pieno}</title><meta name="description" content={t.desc}><meta name="theme-color" content="#f4d9c4"><meta name="darkreader-lock">
-{unica ? <meta name="robots" content="noindex"> : <><link rel="canonical" href={url(l)}><link rel="alternate" hreflang="en" href={url("en")}><link rel="alternate" hreflang="it" href={url("it")}><link rel="alternate" hreflang="x-default" href={url("en")}></>}
-{!unica && <script is:inline>
-      // Come LYKN Italia: alla prima visita italiano se il browser ha l'italiano, altrimenti inglese.
-      // La scelta fatta con il selettore vince sempre. I motori di ricerca non vengono spostati.
+<title>{fullTitle}</title><meta name="description" content={t.desc}><meta name="theme-color" content="#f4d9c4"><meta name="darkreader-lock">
+{bare ? <meta name="robots" content="noindex"> : <><link rel="canonical" href={url(l)}><link rel="alternate" hreflang="en" href={url("en")}><link rel="alternate" hreflang="it" href={url("it")}><link rel="alternate" hreflang="x-default" href={url("en")}></>}
+{!bare && <script is:inline>
+      // Like LYKN Italia: on the first visit Italian if the browser has it, otherwise English.
+      // The choice made with the switcher always wins. Search engines are not moved.
       (function () {
         try {
           var cur = document.documentElement.lang, saved = localStorage.getItem("wmst-lang");
@@ -36,28 +36,28 @@ const pieno = titolo ? `${titolo} | ${SITO.nome}` : `${SITO.nome}: ${l === "it" 
         } catch (e) {}
       })();
     </script>}
-<link rel="icon" href={b + "icona-48.png"} type="image/png"><link rel="apple-touch-icon" href={b + "icona-app.png"}>
-<meta property="og:type" content="website"><meta property="og:site_name" content={SITO.nome}><meta property="og:title" content={pieno}><meta property="og:description" content={t.desc}><meta property="og:url" content={url(l)}><meta property="og:image" content={new URL(b + "anteprima.jpg", SITO.url).href}><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href={b + "icon-48.png"} type="image/png"><link rel="apple-touch-icon" href={b + "icon-app.png"}>
+<meta property="og:type" content="website"><meta property="og:site_name" content={SITE.name}><meta property="og:title" content={fullTitle}><meta property="og:description" content={t.desc}><meta property="og:url" content={url(l)}><meta property="og:image" content={new URL(b + "preview.jpg", SITE.url).href}><meta name="twitter:card" content="summary_large_image">
 {jsonLd && <script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd).replace(/</g, "\\u003c")} />}
 </head><body>
-<a class="salta" href="#main">{t.vai}</a>
-{SONO_ESEMPI && pagina !== "gioco/" && <p class="anteprima">{t.esempio}</p>}
-<header class="testata"><div class="w"><a class="nome" href={b + prefisso(l)} translate="no"><img src={b + "logo.png"} alt="" width="56" height="56">{SITO.nome}<small>fan site</small></a>
-<nav aria-label={t.menu}><ul>{nav.map(([h, n]) => <li><a href={b + prefisso(l) + h} aria-current={h === pagina && !unica ? "page" : undefined}>{n}</a></li>)}</ul></nav>
-<details class="lingua"><summary aria-label={`${t.lingua}: ${LINGUA[l]}`}><Fragment set:html={flag(l)} />{l.toUpperCase()}<svg class="freccia" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.200c2.100 1.800 4.100 3.700 6 5.800 1.900-2.100 3.900-4 6-5.900" /></svg></summary>
-<div>{["it", "en"].map((x) => <a href={b + prefisso(x) + (unica ? "" : pagina)} hreflang={x} lang={x} aria-current={x === l ? "true" : undefined}><Fragment set:html={flag(x)} />{LINGUA[x]}</a>)}</div></details></div></header>
-<nav class="dock" aria-label={t.menu}>{nav.slice(1).map(([h, n]) => <a href={b + prefisso(l) + h} aria-current={h === pagina && !unica ? "page" : undefined}><span class="d-ic"><Fragment set:html={ico(ICONE[h])} /></span>{n}</a>)}</nav>
+<a class="skip" href="#main">{t.skip}</a>
+{SHOWING_EXAMPLES && page !== "game/" && <p class="preview">{t.example}</p>}
+<header class="header"><div class="w"><a class="brand" href={b + prefix(l)} translate="no"><img src={b + "logo.png"} alt="" width="56" height="56">{SITE.name}<small>fan site</small></a>
+<nav aria-label={t.menu}><ul>{nav.map(([h, n]) => <li><a href={b + prefix(l) + h} aria-current={h === page && !bare ? "page" : undefined}>{n}</a></li>)}</ul></nav>
+<details class="language"><summary aria-label={`${t.language}: ${LANGUAGE_NAMES[l]}`}><Fragment set:html={flag(l)} />{l.toUpperCase()}<svg class="arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9.200c2.100 1.800 4.100 3.700 6 5.800 1.900-2.100 3.900-4 6-5.900" /></svg></summary>
+<div>{["it", "en"].map((x) => <a href={b + prefix(x) + (bare ? "" : page)} hreflang={x} lang={x} aria-current={x === l ? "true" : undefined}><Fragment set:html={flag(x)} />{LANGUAGE_NAMES[x]}</a>)}</div></details></div></header>
+<nav class="dock" aria-label={t.menu}>{nav.slice(1).map(([h, n]) => <a href={b + prefix(l) + h} aria-current={h === page && !bare ? "page" : undefined}><span class="d-ic"><Fragment set:html={ico(ICONS[h])} /></span>{n}</a>)}</nav>
 <main id="main" tabindex="-1"><slot /></main>
-<Piede l={l} nav={nav} />
-<nav class="su-in-cima off" aria-label={t.cima}><button type="button" aria-label={t.cima} title={t.cima}>↑</button></nav>
+<Footer l={l} nav={nav} />
+<nav class="to-top off" aria-label={t.toTop}><button type="button" aria-label={t.toTop} title={t.toTop}>↑</button></nav>
 <script>
-  import "../scripts/in-cima.js";
-  // La lingua scelta si ricorda nel browser.
-  document.querySelectorAll(".lingua a").forEach((a) => a.addEventListener("click", () => { try { localStorage.setItem("wmst-lang", a.lang); } catch { /* niente memoria */ } a.href = a.href.split(/[?#]/)[0] + location.search + location.hash; }));
-  // La tendina della lingua si chiude con Esc, con un clic fuori o uscendo con Tab.
-  const d = document.querySelector("details.lingua");
-  const fuori = (e) => { if (!d.contains(e.target)) d.open = false; };
-  document.addEventListener("pointerdown", fuori); document.addEventListener("focusin", fuori);
+  import "../scripts/to-top.js";
+  // The chosen language is remembered in the browser.
+  document.querySelectorAll(".language a").forEach((a) => a.addEventListener("click", () => { try { localStorage.setItem("wmst-lang", a.lang); } catch { /* no storage */ } a.href = a.href.split(/[?#]/)[0] + location.search + location.hash; }));
+  // The language menu closes with Esc, a click outside or tabbing out.
+  const d = document.querySelector("details.language");
+  const closeOutside = (e) => { if (!d.contains(e.target)) d.open = false; };
+  document.addEventListener("pointerdown", closeOutside); document.addEventListener("focusin", closeOutside);
   d.addEventListener("keydown", (e) => { if (e.key === "Escape" && d.open) { d.open = false; d.querySelector("summary").focus(); } });
 </script>
 </body></html>

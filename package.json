@@ -7,7 +7,7 @@
     "build": "TZ=Europe/Rome astro build",
     "preview": "astro preview --port 4323",
     "test": "node --test",
-    "regole": "node strumenti/regole.mjs"
+    "rules": "node tools/rules.mjs"
   },
   "dependencies": {
     "@fontsource/mitr": "5.3.1",

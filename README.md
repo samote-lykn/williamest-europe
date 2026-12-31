@@ -1,38 +1,39 @@
 # WilliamEst Europe
 
-Fan site non ufficiale di @williamest_europe, in inglese (`/`) e italiano (`/it/`). Grafica: l'immersione di Wesley, un metro = un giorno.
+Unofficial fan site by @williamest_europe, in English (`/`) and Italian (`/it/`). Design: Wesley's descent, one metre = one day.
 
-- **Attività del fanproject:** si scrivono dal pannello `/admin/` (senza Firebase, in `src/lib/dati.js`). Home e pagina Fanproject si aggiornano da sole.
-- **Regali, raccolta fondi e spese:** sempre dal pannello (senza Firebase: `REGALI`, `RACCOLTA`, `SPESE`). I totali si calcolano da soli; un importo scritto male blocca la pubblicazione. Non scrivere i nomi di chi dona e copri i dati personali sugli scontrini.
-- **Testi:** `src/lib/testi.js`. **Colori e grafica:** `src/styles/mare.css`.
-- **Provare:** `npm install`, poi `npm run dev` e http://localhost:4322/williamest-europe/. Qui si vedono attività e messaggi di esempio: online non finiscono mai.
-- **Controllare:** `npm test` e `npm run build`.
+- **Fan project activities:** written from the `/admin/` panel (without Firebase, in `src/lib/data.js`). The home and Fan project pages update by themselves.
+- **Gifts, fundraiser and expenses:** also from the panel (without Firebase: `GIFTS`, `FUNDRAISER`, `EXPENSES`). Totals are worked out automatically; a wrong amount stops the publishing. Don't write donors' names, and cover personal data on receipts.
+- **Texts:** `src/lib/texts.js`. **Colours and design:** `src/styles/site.css`.
+- **Try it:** `npm install`, then `npm run dev` and http://localhost:4322/williamest-europe/. Here you see example activities and messages: they never go online.
+- **Check it:** `npm test` and `npm run build`.
+- **Language:** code, comments and commits are in English. Italian is only for the texts people read.
 
-L'evento è di JIB, il fanproject è dei fan: le due cose restano sempre distinte.
+The event belongs to JIB, the fan project belongs to the fans: the two always stay separate.
 
-## Il gioco di Wesley (`/gioco/`)
-- Regole, prezzi e tempi: `src/lib/vasca.js` (provati da `vasca.test.mjs`). Frasi: `src/lib/testiVasca.js`. Oggetti e cibi in 3D: `src/scripts/vasca/oggetti.js`.
-- Per provare senza toccare i tuoi progressi: `npm run dev` e `/it/gioco/?prova`.
-- I progressi restano nel browser di chi gioca. Il regalo di Roma si apre dal 16 gennaio 2027.
-- Se cambi Wesley in Blender: esporta `wesley/3d/wesley.glb`, poi rifai il modello leggero con `strumenti/alleggerisci-wesley.mjs` (istruzioni in cima al file).
+## Wesley's game (`/game/`)
+- Rules, prices and timings: `src/lib/game.js` (tested by `game.test.mjs`). Lines: `src/lib/gameTexts.js`. 3D items and food: `src/scripts/game/items.js`.
+- To try it without touching your progress: `npm run dev` and `/it/game/?test`.
+- Progress stays in the player's browser. The Rome gift opens from 16 January 2027.
+- If you change Wesley in Blender: export `wesley/3d/wesley.glb`, then rebuild the light model with `tools/slim-wesley.mjs` (instructions at the top of the file).
 
-## Pubblicare (GitHub per il sito, Firebase per i dati)
-Il sito si pubblica a ogni push, a mano (Actions → Pubblica il sito → Run workflow) e ogni ora, ma solo se dal pannello è stato salvato qualcosa.
+## Publishing (GitHub for the site, Firebase for the data)
+The site is published on every push, by hand (Actions → Publish the site → Run workflow) and hourly, but only if the panel has saved something.
 
 ### Firebase
-1. https://console.firebase.google.com → nuovo progetto, piano Spark (gratuito).
-2. Firestore Database → Crea database → modalità produzione → `eur3`.
-3. Authentication → Email/Password → Abilita. In Users aggiungi un utente per ogni persona che usa il pannello e copia gli UID. In Settings → User actions togli "Enable create (sign-up)".
-4. `npm run regole -- UID UID` (tutti gli UID insieme, separati da uno spazio), poi incolla in Firestore → Regole → Pubblica.
-5. Firestore → Indici → Composito: raccolta `messages`, `approved` crescente, `createdAt` decrescente, ambito Raccolta.
-6. Impostazioni progetto → Le tue app → Web: copia `firebaseConfig`.
+1. https://console.firebase.google.com → new project, Spark plan (free).
+2. Firestore Database → Create database → production mode → `eur3`.
+3. Authentication → Email/Password → Enable. In Users add one user for each person who uses the panel and copy the UIDs. In Settings → User actions turn off "Enable create (sign-up)".
+4. `npm run rules -- UID UID` (all the UIDs together, separated by a space), then paste into Firestore → Rules → Publish.
+5. Firestore → Indexes → Composite: collection `messages`, `approved` ascending, `createdAt` descending, Collection scope.
+6. Project settings → Your apps → Web: copy `firebaseConfig`.
 
 ### GitHub
-1. Repository pubblico; indirizzo e nome in `src/lib/dati.js` (`url`, `base`, `repo`).
+1. Public repository; address and name in `src/lib/data.js` (`url`, `base`, `repo`).
 2. Settings → Pages → Source: GitHub Actions.
-3. Settings → Secrets and variables → Actions → Variables: `PUBLIC_FIREBASE_CONFIG` con l'oggetto `firebaseConfig`. Non è un segreto: i dati li proteggono le regole.
+3. Settings → Secrets and variables → Actions → Variables: `PUBLIC_FIREBASE_CONFIG` with the `firebaseConfig` object. It isn't a secret: the rules protect the data.
 
-Senza Firebase il sito si pubblica lo stesso, senza la sezione Westies e senza pannello.
+Without Firebase the site is still published, without the Westies section and without the panel.
 
-## Pannello (`/admin/`)
-Funziona come quello di LYKN Italia: dashboard, tabelle con filtri e selezione, conferma prima di ogni azione, menu in basso su telefono. Messaggi da approvare (compaiono subito), attività, regali, raccolta fondi e spese (online entro un'ora o con "Pubblica ora"). Dopo il primo salvataggio dal pannello, le liste di `src/lib/dati.js` non si usano più.
+## Panel (`/admin/`)
+It works like LYKN Italia's: dashboard, tables with filters and selection, confirmation before every action, bottom menu on phones. Messages to approve (they appear at once), activities, gifts, fundraiser and expenses (online within an hour or with "Pubblica ora"). After the first save from the panel, the lists in `src/lib/data.js` are no longer used.

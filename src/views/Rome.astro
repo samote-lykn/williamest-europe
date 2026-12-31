@@ -1,0 +1,11 @@
+---
+import Layout from "../layouts/Layout.astro"; import { ROME } from "../lib/data.js"; import { longDate } from "../lib/descent.js"; import { T } from "../lib/texts.js";
+const { l } = Astro.props, t = T[l];
+const jsonLd = { "@context": "https://schema.org", "@type": "Event", name: ROME.name, startDate: ROME.date, url: ROME.site, eventAttendanceMode: "https://schema.org/OfflineEventAttendanceMode", location: { "@type": "Place", name: ROME.place, address: ROME.address }, organizer: { "@type": "Organization", name: "JIB", url: ROME.site } };
+---
+<Layout l={l} page="rome/" title={t.nav[2]} jsonLd={jsonLd}>
+<div class="page"><div class="w"><h1>{ROME.name}</h1><p class="intro">{t.romeIntro}</p></div></div>
+<div class="water sea"><div class="w"><dl class="facts" style="margin-top:0"><dt>{t.when}</dt><dd>{longDate(ROME.date, l)} 2027</dd><dt>{t.where}</dt><dd>{ROME.place}<br>{ROME.address}</dd><dt>{t.organiser}</dt><dd>JIB</dd></dl>
+<div class="button-row"><a class="bt red" href={ROME.site} rel="noopener">{t.official}</a><a class="bt" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Hilton Rome Airport, " + ROME.address)} rel="noopener">{t.map}</a><a class="bt" href={import.meta.env.BASE_URL + "rome.ics"} download>{t.calendar}</a></div></div></div>
+<div class="note"><div class="w"><div><h2>{t.rulesTitle}</h2><ul class="rules">{t.rules.map((r) => <li>{r}</li>)}</ul></div><a class="bt" href={ROME.rules} rel="noopener">{t.rulesLink}</a></div></div>
+</Layout>

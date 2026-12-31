@@ -1,16 +1,16 @@
 ---
-import V from "../views/NonTrovata.astro";
+import V from "../views/NotFound.astro";
 const base = import.meta.env.BASE_URL;
 ---
 <V l="en">
-{/* GitHub Pages ha una sola pagina 404: a chi legge in italiano si mostra la versione italiana, senza cambiare indirizzo. */}
+{/* GitHub Pages has a single 404 page: Italian readers get the Italian version, without changing address. */}
 <script is:inline define:vars={{ base }}>
 (function () {
-  var lingua = null; try { lingua = localStorage.getItem("wmst-lang"); } catch (e) {}
-  if (!lingua) lingua = location.pathname.indexOf(base + "it/") === 0 || (navigator.languages || [navigator.language || ""]).some(function (x) { return /^it\b/i.test(x); }) ? "it" : "en";
-  if (lingua !== "it") return;
+  var language = null; try { language = localStorage.getItem("wmst-lang"); } catch (e) {}
+  if (!language) language = location.pathname.indexOf(base + "it/") === 0 || (navigator.languages || [navigator.language || ""]).some(function (x) { return /^it\b/i.test(x); }) ? "it" : "en";
+  if (language !== "it") return;
   var h = document.documentElement; h.style.visibility = "hidden";
-  fetch(base + "it/non-trovata/").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (x) { document.open(); document.write(x); document.close(); }).catch(function () { h.style.visibility = ""; });
+  fetch(base + "it/not-found/").then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (x) { document.open(); document.write(x); document.close(); }).catch(function () { h.style.visibility = ""; });
 })();
 </script>
 </V>

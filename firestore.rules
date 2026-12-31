@@ -1,12 +1,12 @@
 rules_version = '2';
-// npm run regole -- UID [UID...] mette qui gli UID di chi usa il pannello (Firebase → Authentication → Users), poi incolla in Firestore → Regole → Pubblica.
+// npm run rules -- UID [UID...] puts the UIDs of the panel's users here (Firebase → Authentication → Users), then paste into Firestore → Rules → Publish.
 service cloud.firestore {
   match /databases/{database}/documents {
-    function admin() { return request.auth != null && request.auth.uid in ["INSERISCI_UID_ADMIN"]; }
+    function admin() { return request.auth != null && request.auth.uid in ["INSERT_ADMIN_UID"]; }
     function today() { return string(request.time.toMillis() / 86400000); }
     function noLinks(s) { return !s.matches('(?is).*(https?://|www\\.).*'); }
 
-    // Antispam: un messaggio ogni 10 secondi da tutto il sito, al massimo 500 al giorno.
+    // Antispam: one message every 10 seconds across the whole site, 500 a day at most.
     match /throttle/{d} {
       allow read, delete: if admin();
       allow create: if d == today() && request.resource.data.keys().hasOnly(["last", "count"]) &&
@@ -15,7 +15,7 @@ service cloud.firestore {
         request.resource.data.last == request.time && request.time > resource.data.last + duration.value(10, "s") &&
         request.resource.data.count == resource.data.count + 1 && request.resource.data.count <= 500;
     }
-    // Chiunque può scrivere, ma il messaggio resta nascosto finché l'admin non lo approva.
+    // Anyone can write, but the message stays hidden until the admin approves it.
     match /messages/{id} {
       allow read: if admin() || resource.data.approved == true;
       allow create: if request.resource.data.keys().hasOnly(["to", "text", "name", "approved", "createdAt"]) &&
@@ -27,7 +27,7 @@ service cloud.firestore {
         getAfter(/databases/$(database)/documents/throttle/$(today())).data.last == request.time;
       allow update, delete: if admin();
     }
-    // Attività, regali e conti del fanproject: tutti leggono, scrive solo il pannello.
+    // Activities, gifts and accounts of the fan project: everyone reads, only the panel writes. Names mirrored in src/lib/store.js.
     match /sito/contenuti {
       allow read: if true;
       allow create, update: if admin() && request.resource.data.keys().hasOnly(["json", "versione"]) &&

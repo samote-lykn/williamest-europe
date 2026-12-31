@@ -1,6 +1,6 @@
 ---
-// La pagina dei messaggi esiste solo con Firebase attivo (o in anteprima sul computer).
-import Westies from "../views/Westies.astro"; import { MESSAGGI } from "../lib/esempi.js";
-export const getStaticPaths = () => MESSAGGI ? [{ params: { westies: "westies" }, props: { l: "en" } }, { params: { westies: "it/westies" }, props: { l: "it" } }] : [];
+// The messages page exists only with Firebase on (or in the local preview).
+import Westies from "../views/Westies.astro"; import { MESSAGES } from "../lib/content.js";
+export const getStaticPaths = () => MESSAGES ? [{ params: { westies: "westies" }, props: { l: "en" } }, { params: { westies: "it/westies" }, props: { l: "it" } }] : [];
 ---
 <Westies l={Astro.props.l} />

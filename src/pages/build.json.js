@@ -1,3 +1,3 @@
-// Dice quale versione dei contenuti è online e da quando: serve al pannello e alla pubblicazione oraria.
-import { VERSIONE } from "../lib/esempi.js";
-export const GET = () => new Response(JSON.stringify({ versione: VERSIONE, pubblicato: new Date().toISOString() }), { headers: { "Content-Type": "application/json" } });
+// Tells which content version is online and since when: used by the panel and the hourly publishing.
+import { VERSION } from "../lib/content.js";
+export const GET = () => new Response(JSON.stringify({ version: VERSION, published: new Date().toISOString() }), { headers: { "Content-Type": "application/json" } });

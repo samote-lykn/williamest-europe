@@ -1,0 +1,38 @@
+# Publishes to GitHub Pages: on every push, by hand (Actions → Run workflow) and hourly when the panel has something new.
+name: Publish the site
+on:
+  push: { branches: [main] }
+  schedule: [{ cron: "17 * * * *" }]
+  workflow_dispatch:
+permissions: { contents: read, pages: write, id-token: write }
+concurrency: { group: pages, cancel-in-progress: false }
+env:
+  TZ: Europe/Rome
+  PUBLIC_FIREBASE_CONFIG: ${{ vars.PUBLIC_FIREBASE_CONFIG }}
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs: { build: "${{ steps.c.outputs.build }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - id: c
+        run: if [ "${{ github.event_name }}" = "schedule" ]; then node tools/needs-publish.mjs; else echo "build=true" >> "$GITHUB_OUTPUT"; fi
+  publish:
+    needs: check
+    if: needs.check.outputs.build == 'true'
+    runs-on: ubuntu-latest
+    environment: { name: github-pages, url: "${{ steps.d.outputs.page_url }}" }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with: { path: dist }
+      - id: d
+        uses: actions/deploy-pages@v4

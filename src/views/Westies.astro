@@ -1,16 +1,16 @@
 ---
-import Layout from "../layouts/Layout.astro"; import { FIREBASE } from "../lib/esempi.js"; import { T } from "../lib/testi.js";
+import Layout from "../layouts/Layout.astro"; import { FIREBASE } from "../lib/content.js"; import { T } from "../lib/texts.js";
 const { l } = Astro.props, t = T[l];
 ---
-<Layout l={l} pagina="westies/" titolo={t.wTit}>
-<div class="pag"><div class="w"><h1>{t.wTit}</h1><p class="intro">{t.wIntro}</p>
-{!FIREBASE && <p class="intro"><mark>{t.provaMsg}</mark></p>}
-<form class="modulo" novalidate><label>{t.per}<select name="to">{Object.entries(t.dest).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
-<label>{t.msg}<textarea name="text" maxlength="1000" required></textarea></label>
-<label>{t.nome} <small>({t.facolt})</small><input name="name" maxlength="40" autocomplete="nickname"></label>
+<Layout l={l} page="westies/" title={t.westiesTitle}>
+<div class="page"><div class="w"><h1>{t.westiesTitle}</h1><p class="intro">{t.westiesIntro}</p>
+{!FIREBASE && <p class="intro"><mark>{t.previewNote}</mark></p>}
+<form class="form" novalidate><label>{t.for}<select name="to">{Object.entries(t.recipients).map(([k, v]) => <option value={k}>{v}</option>)}</select></label>
+<label>{t.message}<textarea name="text" maxlength="1000" required></textarea></label>
+<label>{t.name} <small>({t.optional})</small><input name="name" maxlength="40" autocomplete="nickname"></label>
 <input class="hp" name="website" tabindex="-1" autocomplete="off" aria-hidden="true">
-<button class="bt rosso">{t.invia}</button><p role="status"></p></form></div></div>
-<div class="acqua scura mare" data-mare data-fb={JSON.stringify(FIREBASE)} data-t={JSON.stringify({ dest: t.dest, da: t.da, per: t.perK, anon: t.anon, nessuno: t.nessuno, nocar: t.nocar, inviato: t.inviato, errore: t.errore, corto: t.corto, link: t.link })}><div class="w"><h2>{t.legg}</h2><ul class="bottiglie"></ul><p data-stato role="status"></p><button class="bt" data-altri hidden>{t.altri}</button></div></div>
-<dialog aria-labelledby="dt"><h3 id="dt"></h3><p class="testo"></p><p class="da"></p><button class="bt" type="button">{t.chiudi}</button></dialog>
+<button class="bt red">{t.send}</button><p role="status"></p></form></div></div>
+<div class="water dark sea" data-sea data-fb={JSON.stringify(FIREBASE)} data-t={JSON.stringify({ recipients: t.recipients, from: t.from, for: t.forLabel, anonymous: t.anonymous, none: t.none, loadError: t.loadError, sent: t.sent, error: t.error, tooShort: t.tooShort, link: t.link })}><div class="w"><h2>{t.arrived}</h2><ul class="bottles"></ul><p data-status role="status"></p><button class="bt" data-more hidden>{t.more}</button></div></div>
+<dialog aria-labelledby="dt"><h3 id="dt"></h3><p class="text"></p><p class="from"></p><button class="bt" type="button">{t.close}</button></dialog>
 </Layout>
 <script>import "../scripts/westies.js";</script>

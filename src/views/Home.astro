@@ -1,17 +1,17 @@
 ---
-import Layout from "../layouts/Layout.astro"; import Pesce from "../components/Pesce.astro";
-import wesley from "../assets/wesley-corpo.webp";
-import { strati, html, oggi } from "../lib/immersione.js";
-import { attivita, MESSAGGI } from "../lib/esempi.js";
-import { T, prefisso } from "../lib/testi.js";
-const { l } = Astro.props, t = T[l], base = import.meta.env.BASE_URL + prefisso(l), giorno = oggi();
+import Layout from "../layouts/Layout.astro"; import Fish from "../components/Fish.astro";
+import wesley from "../assets/wesley-body.webp";
+import { layers, html, today } from "../lib/descent.js";
+import { activities, MESSAGES } from "../lib/content.js";
+import { T, prefix } from "../lib/texts.js";
+const { l } = Astro.props, t = T[l], base = import.meta.env.BASE_URL + prefix(l), day = today();
 ---
 <Layout l={l}>
-<div class="cima"><div class="w"><h1>{t.hero.split(/(?<=\.) /).map((f) => <><span>{f}</span>{" "}</>)}</h1><p>{t.heroSub}</p></div></div>
-<div class="discesa mare" data-giorno={giorno} data-l={l} data-base={base} data-msg={MESSAGGI ? "1" : ""} data-att={JSON.stringify(attivita)} data-frasi={JSON.stringify(t.frasi)}>
-<div class="sub"><button class="chi" type="button"><span class="sr">{t.wesley}</span><span class="fumetto" aria-live="polite" hidden></span><img class="taglio" src={wesley.src} alt="" width="880" height="933"></button></div>
-<div data-strati set:html={html(strati(attivita, giorno, MESSAGGI, l), base, l)} />
-<Pesce c="#f5c85b" y="24%" r="6" /><Pesce c="#e98f86" y="52%" r="21" />
-<svg class="fondale" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#f0d49c" d="M0 50Q130 10 280 40T560 36T820 30T1000 44V91H0Z"/></svg>
+<div class="hero"><div class="w"><h1>{t.hero.split(/(?<=\.) /).map((f) => <><span>{f}</span>{" "}</>)}</h1><p>{t.heroSub}</p></div></div>
+<div class="descent sea" data-day={day} data-l={l} data-base={base} data-message={MESSAGES ? "1" : ""} data-activities={JSON.stringify(activities)} data-phrases={JSON.stringify(t.phrases)}>
+<div class="sub"><button class="tap" type="button"><span class="sr">{t.wesley}</span><span class="bubble" aria-live="polite" hidden></span><img class="cutout" src={wesley.src} alt="" width="880" height="933"></button></div>
+<div data-layers set:html={html(layers(activities, day, MESSAGES, l), base, l)} />
+<Fish c="#f5c85b" y="24%" r="6" /><Fish c="#e98f86" y="52%" r="21" />
+<svg class="seabed" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#f0d49c" d="M0 50Q130 10 280 40T560 36T820 30T1000 44V91H0Z"/></svg>
 </div></Layout>
 <script>import "../scripts/home.js";</script>

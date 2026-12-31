@@ -1,0 +1,13 @@
+---
+import { SITE } from "../lib/data.js"; import { T, prefix } from "../lib/texts.js";
+const { l, nav } = Astro.props, t = T[l], b = import.meta.env.BASE_URL, home = b + prefix(l);
+---
+<footer class="footer"><div class="w">
+<div class="footer-top">
+<a class="footer-brand" href={home}><img src={b + "logo.png"} alt="" width="104" height="104" loading="lazy"><span><b translate="no">{SITE.name}</b>{t.motto}</span></a>
+<nav class="footer-menu" aria-labelledby="f-menu"><h2 id="f-menu">{t.menu}</h2><ul>{nav.map(([h, n]) => <li><a href={home + h}>{n}</a></li>)}</ul></nav>
+<section aria-labelledby="f-them"><h2 id="f-them">{t.followThem}</h2><ul class="footer-follow">{SITE.official.map(([who, network, h]) => <li><a href={h} rel="noopener" aria-label={`${who}, ${network}`}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3.500h8.200q4.300.2 4.400 4.500v8q-.2 4.300-4.500 4.500H8q-4.300-.2-4.500-4.500V8q.2-4.300 4.500-4.500ZM12 8.200a3.800 3.800 0 1 0 .1 0ZM17 7h.01" /></svg><span translate="no">{who}</span></a></li>)}</ul></section>
+{SITE.social.length > 0 && <section aria-labelledby="f-us"><h2 id="f-us">{t.followUs}</h2><ul class="footer-follow">{SITE.social.map(([n, h]) => <li><a href={h} rel="noopener">{n}</a></li>)}</ul></section>}
+</div>
+<div class="footer-bottom"><p>© {new Date().getFullYear()} <span translate="no">{SITE.account}</span>. {t.disclaimer} {t.credits}</p><a href={home + "privacy/"}>{t.privacy}</a></div>
+</div></footer>

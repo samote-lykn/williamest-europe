@@ -1,0 +1,9 @@
+---
+import Layout from "../layouts/Layout.astro"; import Fish from "../components/Fish.astro"; import wesley from "../assets/wesley-body.webp";
+import { T, prefix } from "../lib/texts.js";
+const { l } = Astro.props, t = T[l], base = import.meta.env.BASE_URL + prefix(l);
+---
+<Layout l={l} bare title={t.tab404}><slot />
+<div class="lost"><div class="digits" aria-hidden="true"><span>4</span><img class="cutout" src={wesley.src} alt="" width="880" height="933"><span>4</span></div>
+<section class="water sea"><div class="w"><h1>{t.title404}</h1><p>{t.text404}</p><div class="button-row"><a class="bt" href={base}>{t.back}</a><a class="bt" href={base + "game/"}>{t.play404}</a></div></div><Fish c="#f5c85b" y="62%" r="9" />
+<svg class="seabed" viewBox="0 0 1000 90" preserveAspectRatio="none" aria-hidden="true"><path fill="#f0d49c" d="M0 50Q130 10 280 40T560 36T820 30T1000 44V91H0Z"/></svg></section></div></Layout>
